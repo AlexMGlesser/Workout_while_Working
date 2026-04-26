@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Fit Interval Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="layout">
+      <section class="workout-panel">
+        <header class="panel-head">
+          <p class="eyebrow">Workday Flow</p>
+          <h1>Focus Fit Interval Planner</h1>
+          <p class="subtitle">
+            Every 15 minutes you will get your next set assignment. Complete a set,
+            tap the button, and the timer restarts.
+          </p>
+        </header>
+
+        <section class="timer-card">
+          <div class="timer-ring" aria-live="polite">
+            <p class="timer-label">Next Set In</p>
+            <p id="timerDisplay" class="timer-value">15:00</p>
+          </div>
+
+          <div id="promptCard" class="prompt-card" aria-live="polite">
+            <p class="prompt-title">Upcoming</p>
+            <p id="setPrompt" class="prompt-value">Start your workout to begin.</p>
+          </div>
+
+          <div class="controls">
+            <button id="startBtn" class="btn btn-primary">Start Workout</button>
+            <button id="completeSetBtn" class="btn btn-accent" disabled>
+              I Finished A Set
+            </button>
+            <button id="endBtn" class="btn btn-danger" disabled>End Workout</button>
+          </div>
+        </section>
+
+        <section class="session-status">
+          <div class="stat-chip">
+            <p class="chip-label">Current Exercise</p>
+            <p id="currentExercise" class="chip-value">-</p>
+          </div>
+          <div class="stat-chip">
+            <p class="chip-label">Sets Left In Rotation</p>
+            <p id="setsLeft" class="chip-value">2</p>
+          </div>
+          <div class="stat-chip">
+            <p class="chip-label">Total Sets This Session</p>
+            <p id="sessionTotal" class="chip-value">0</p>
+          </div>
+        </section>
+      </section>
+
+      <aside class="side-panel">
+        <div class="tabs" role="tablist" aria-label="Workout Data Tabs">
+          <button class="tab active" id="sessionTabBtn" data-tab="session" role="tab" aria-selected="true">
+            Session
+          </button>
+          <button class="tab" id="historyTabBtn" data-tab="history" role="tab" aria-selected="false">
+            History
+          </button>
+        </div>
+
+        <section id="sessionTab" class="tab-content active" role="tabpanel" aria-labelledby="sessionTabBtn">
+          <h2>Session Progress</h2>
+          <ul id="progressList" class="progress-list"></ul>
+          <h3>Completed Set Log</h3>
+          <ul id="setLog" class="set-log"></ul>
+        </section>
+
+        <section id="historyTab" class="tab-content" role="tabpanel" aria-labelledby="historyTabBtn">
+          <h2>History</h2>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
